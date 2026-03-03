@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Batting Arena</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+            color: white;
+            text-align: center;
+            padding: 50px;
+        }
+
+        h1 {
+            font-size: 50px;
+            margin-bottom: 10px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            width: 350px;
+            margin: auto;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+
+        input {
+            padding: 10px;
+            width: 80%;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: none;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #ff9800;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #e68900;
+        }
+
+        .result {
+            margin-top: 20px;
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🏏 Batting Arena</h1>
+    <p>Enter your runs and see your batting performance!</p>
+
+    <div class="card">
+        <input type="number" id="runs" placeholder="Enter runs scored">
+        <br>
+        <button onclick="calculate()">Calculate Performance</button>
+
+        <div class="result" id="output"></div>
+    </div>
+
+    <script>
+        function calculate() {
+            let runs = document.getElementById("runs").value;
+            let result = "";
+
+            if (runs >= 100) {
+                result = "🔥 Century! Legendary Performance!";
+            } else if (runs >= 50) {
+                result = "👏 Half-century! Solid batting!";
+            } else if (runs > 0) {
+                result = "👍 Good effort! Keep improving!";
+            } else {
+                result = "😅 Duck! Better luck next time!";
+            }
+
+            document.getElementById("output").innerHTML = result;
+        }
+    </script>
+
+</body>
+</html>
